@@ -14,7 +14,7 @@ A client-side patch bundle for *Need for Speed: Most Wanted (2012)*: it restores
 
 正式版把开发版暂停菜单里的 **PHOTO MODE** 入口删掉了，而照片模式功能本身还在；同时游戏内置的 JPEG 编码链是**从未被调用过的死代码**，导致拍照后本地图片是 0 字节、上传请求体只有 multipart 头。
 
-这三份文件分别解决：
+这两份文件分别解决：
 
 | 文件 | 作用 |
 | --- | --- |
