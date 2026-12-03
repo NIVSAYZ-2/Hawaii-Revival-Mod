@@ -4,6 +4,11 @@
 *.md      text eol=lf
 *.ini     text eol=lf
 *.txt     text eol=lf
+*.c       text eol=lf
+*.h       text eol=lf
+*.cpp     text eol=lf
+*.ps1     text eol=lf
+*.def     text eol=lf
 /.gitignore     text eol=lf
 /.gitattributes text eol=lf
 
