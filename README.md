@@ -31,12 +31,13 @@ A client-side patch bundle for *Need for Speed: Most Wanted (2012)*: it restores
 | `431082.BNDL` | 547,021 B | `36adb07a50d24c018a123bad443dfee3eb1eb0708248cf8ff28fde05c862d6df` |
 
 - 本仓库**不包含游戏可执行文件**。补丁 DLL 要求游戏目录里的 `NFS13.exe` 是去 DRM 版：**13,672,448 B / SHA-256 `380b9afe…f3877`**（带壳的 `NFS13_Original.exe` 不适用）。请自行准备并核对大小与哈希。
+- 网盘下载（`NFS13_Remove_DRM.exe`）：<https://pan.baidu.com/s/1P_iUGAgNk9A_F94Er2efgA?pwd=pdg2>，提取码 `pdg2`。下载后请核对大小与 SHA-256。
 - `431082.BNDL` 的原版哈希是 `b9be5484…cb2dd1`；本文件是补丁后版本，455 个资源里只有暂停菜单屏对象（`idx=227`）不同，其余逐字节不变。
 
 ### 3. 安装
 
 1. **备份游戏目录**（至少备份 `NFS13.exe` 与 `UI\SCREENS2\431082.BNDL`）；
-2. 确认游戏目录里的 `NFS13.exe` 是去 DRM 版（13,672,448 B / `380b9afe…f3877`）；本仓库不提供该文件；
+2. 确认游戏目录里的 `NFS13.exe` 是去 DRM 版（13,672,448 B / `380b9afe…f3877`）；若不是，可从 §2 的网盘链接下载 `NFS13_Remove_DRM.exe` 并改名为 `NFS13.exe`；
 3. 把 `dinput8.dll` 放到游戏目录，与 `NFS13.exe` 同级；
 4. 把 `431082.BNDL` 覆盖到 `UI\SCREENS2\431082.BNDL`；
 5. **完全退出并重启游戏**（暂停菜单包会被预加载）。
@@ -132,10 +133,12 @@ This bundle contains two files:
 
 The game executable is **not** included. The patch DLL requires the DRM-free `NFS13.exe` in the game directory: **13,672,448 B / SHA-256 `380b9afe…f3877`** (the packed `NFS13_Original.exe` is not supported). Prepare and verify it yourself.
 
+- Cloud download (`NFS13_Remove_DRM.exe`): <https://pan.baidu.com/s/1P_iUGAgNk9A_F94Er2efgA?pwd=pdg2>, extraction code `pdg2`. Verify size and SHA-256 after downloading.
+
 ### 3. Installation
 
 1. **Back up the game directory** (at minimum `NFS13.exe` and `UI\SCREENS2\431082.BNDL`);
-2. make sure `NFS13.exe` in the game directory is the DRM-free build (13,672,448 B / `380b9afe…f3877`); this repository does not ship it;
+2. make sure `NFS13.exe` in the game directory is the DRM-free build (13,672,448 B / `380b9afe…f3877`); if not, download `NFS13_Remove_DRM.exe` from the link in §2 and rename it to `NFS13.exe`;
 3. put `dinput8.dll` next to `NFS13.exe`;
 4. overwrite `UI\SCREENS2\431082.BNDL`;
 5. **fully exit and restart the game** (the pause-menu package is preloaded).
