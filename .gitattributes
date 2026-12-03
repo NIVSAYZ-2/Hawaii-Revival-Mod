@@ -1,0 +1,13 @@
+# 文本按 LF 存储
+* text=auto
+
+*.md      text eol=lf
+*.ini     text eol=lf
+*.txt     text eol=lf
+/.gitignore     text eol=lf
+/.gitattributes text eol=lf
+
+# 二进制文件不做行尾转换
+*.exe     binary
+*.dll     binary
+*.BNDL    binary

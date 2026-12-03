@@ -1,0 +1,8 @@
+# 运行期与临时文件
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
+
+# 备份目录（安装脚本生成的原始文件备份不入库）
+backup/
