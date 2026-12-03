@@ -99,7 +99,31 @@ A client-side patch bundle for *Need for Speed: Most Wanted (2012)*: it restores
 - 照片模式入口与拍照修复**互不冲突**，建议一起装：一个恢复入口，一个修复拍照上传；
 - 相机工具的具体按键见 `hr_camera.ini`（随 DLL 生成或附带）。
 
-### 8. 版权与免责声明
+### 8. 源码与构建
+
+`dinput8.dll` 的完整源码在本仓库 `src/` 下。**源码公开仅为可读性与研究参考，不授予任何使用、修改或分发许可**（见 §9）。
+
+```text
+src/
+├─ hr_patch_dll.c          DLL 入口、dinput8 代理导出、补丁安装
+├─ hr_patch_verify.c/.h    身份与补丁点校验
+├─ hr_overlay.cpp          ImGui 覆盖层
+├─ hr_camera.cpp/.h        相机工具
+├─ dinput8.def             导出表（dinput8 代理）
+├─ build.ps1               构建脚本
+├─ proxy_test.c / verify_test.c   校验工具源码
+└─ third_party/imgui/      ImGui（MIT，自带 LICENSE.txt）
+```
+
+构建要求：Windows + **32 位 MinGW-w64**（`i686-w64-mingw32-gcc/g++`）。把工具链加入 `PATH`，或设置环境变量 `HR_TOOLS_DIR` 指向其安装目录。
+
+```powershell
+powershell -ExecutionPolicy Bypass -File src\build.ps1
+```
+
+产物为 `src\dinput8.dll`。**不保证**与仓库根目录那份发布 DLL 逐字节一致：不同工具链版本会产生不同字节，功能相同；发布版对应的大小与哈希见 §2。
+
+### 9. 版权与免责声明
 
 - `431082.BNDL` 是**游戏资源的修改版本**，著作权归 Electronic Arts / Criterion 所有；本仓库不对其主张任何权利。
 - 本项目仅提供补丁与说明，供**已购买正版游戏**的玩家在个人环境中使用。
@@ -185,7 +209,31 @@ Delete `dinput8.dll` from the game directory, restore the backed-up `NFS13.exe` 
 - the photo-mode entry and the photo fix are independent — install both;
 - camera key bindings live in `hr_camera.ini`.
 
-### 8. Copyright and disclaimer
+### 8. Source and build
+
+The complete source of `dinput8.dll` lives under `src/`. **The source is published for readability and research reference only; no permission to use, modify or redistribute it is granted** (see §9).
+
+```text
+src/
+├─ hr_patch_dll.c         DLL entry, dinput8 proxy exports, patch installation
+├─ hr_patch_verify.c/.h   identity and patch-site verification
+├─ hr_overlay.cpp         ImGui overlay
+├─ hr_camera.cpp/.h       camera toolkit
+├─ dinput8.def            export table (dinput8 proxy)
+├─ build.ps1              build script
+├─ proxy_test.c / verify_test.c   verification tool sources
+└─ third_party/imgui/     ImGui (MIT, ships its LICENSE.txt)
+```
+
+Requirements: Windows and a **32-bit MinGW-w64** toolchain (`i686-w64-mingw32-gcc/g++`). Put it on `PATH` or point `HR_TOOLS_DIR` at its installation root.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File src\build.ps1
+```
+
+The output is `src\dinput8.dll`. It is **not** guaranteed to be byte-identical to the released DLL in the repository root: different toolchain versions produce different bytes with the same behaviour; see §2 for the released size and hash.
+
+### 9. Copyright and disclaimer
 
 - `431082.BNDL` is a **modified version of the game assets**; copyright belongs to Electronic Arts / Criterion. This project claims no rights over it.
 - The bundle is provided for players who **own the game**, for personal use only.
